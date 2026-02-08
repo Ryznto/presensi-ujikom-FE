@@ -1,7 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  --color-background-dark: #0f172a; /* Warna gelap background */
+  --color-surface-dark: #1e293b;    /* Warna kartu/surface */
+  --color-primary: #3b82f6;         /* Warna utama (biru/hijau sesuai keinginan) */
+}
+
 body {
   background-color: #b3b3b3;
   max-width: 425px;
   margin: 0 auto;
   font-family: 'Poppins', sans-serif;
 }
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');

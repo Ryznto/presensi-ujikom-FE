@@ -7,7 +7,8 @@ import BottomNavigation from './components/BottomNavigation.vue'
 </script>
 
 <template>
-  <div class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white min-h-screen pb-24">
+    <div class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white min-h-[100dvh] pb-24"
+      style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem);">
     <!-- Header -->
     <DashboardHeader />
 

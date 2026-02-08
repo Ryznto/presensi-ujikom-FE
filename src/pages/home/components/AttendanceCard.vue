@@ -1,13 +1,45 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const router = useRouter()
 
-const handleCheckIn = () => {
-  // Navigate to selfie page for facial verification
-  router.push({ name: 'selfie' })
+const isCheckedIn = ref(false)
+const loading = ref(false)
+
+// Disabled network calls: use local dummy data for UI rendering
+const fetchAttendanceStatus = () => {
+  // Dummy: set unchecked state for static UI
+  isCheckedIn.value = false
 }
+
+const handleAction = async () => {
+  if (loading.value) return
+
+  if (!isCheckedIn.value) {
+      // For check-in we navigate to selfie for verification (UI only)
+      router.push({ name: 'selfie' })
+      return
+  }
+
+  // If already checked in, perform check-out
+  loading.value = true
+    // Simulate checkout success for UI
+    setTimeout(() => {
+      isCheckedIn.value = false
+      loading.value = false
+    }, 800)
+}
+
+onMounted(() => {
+  // Initialize with local dummy data only
+  fetchAttendanceStatus()
+})
+
+onBeforeUnmount(() => {
+  // no-op: no listeners attached when using static UI
+})
 </script>
 
 <template>
@@ -38,11 +70,13 @@ const handleCheckIn = () => {
           <span class="text-sm">Shift starts at 08:30 AM</span>
         </div>
         <button
-          @click="handleCheckIn"
-          class="w-full bg-blue-600 hover:bg-blue-700 transition-colors py-4 rounded-full font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 active:scale-[0.98]"
+          @click="handleAction"
+          :disabled="loading"
+          class="w-full bg-blue-600 hover:bg-blue-700 transition-colors py-4 rounded-full font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 active:scale-[0.98] disabled:opacity-60"
         >
           <Icon icon="mdi:login" />
-          Check In Now
+          <span v-if="!isCheckedIn">Check In</span>
+          <span v-else>Check Out</span>
         </button>
       </div>
     </div>
